@@ -7,13 +7,17 @@ import ProductDetailsModal from "./ProductDetailsModal";
 import ShoppingCart from "./ShoppingCart";
 import CheckoutModal from "./CheckoutModal";
 import OrderSuccessModal from "./OrderSuccessModal";
-import TableOrderModal from "./TableOrderModal";
+import TableOrderSection from "./TableOrderSection";
 import Icon from "./Icon";
 import { useMenu } from "../../hooks/useMenu";
 import { useMesa } from "../../hooks/useMesa";
 import { agregarPedidoMesa, construirItemsMesa } from "../../firebase/pedidosMesa";
 import { useCart } from "../../context/CartContext";
 import { formatPrecio } from "../../utils/format";
+import MoritaWelcomeModal from "../morita/MoritaWelcomeModal";
+import MoritaPanel from "../morita/MoritaPanel";
+import { useMorita } from "../../morita/useMorita";
+import { moritaDisponible } from "../../morita/moritaApi";
 
 const normalizarTexto = (t = "") =>
   t
@@ -33,7 +37,7 @@ export default function MenuDigital() {
   const [categoria, setCategoria] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
   const [productoAbierto, setProductoAbierto] = useState(null);
-  const [vista, setVista] = useState(null); // null | "cart" | "checkout" | "mesa"
+  const [vista, setVista] = useState(null); // null | "cart" | "checkout"
   const [pedido, setPedido] = useState(null);
   const [toast, setToast] = useState(null);
   const [bump, setBump] = useState(false);
@@ -95,6 +99,29 @@ export default function MenuDigital() {
       notificar("El pedido de tu mesa fue finalizado. ¡Gracias por tu visita!", { tono: "info", duracion: 5000 }),
   });
 
+  // Morita, mesera IA. El modal de bienvenida aparece en cada carga de la página.
+  const [bienvenidaMorita, setBienvenidaMorita] = useState(moritaDisponible);
+  const [moritaAbierta, setMoritaAbierta] = useState(false);
+  const morita = useMorita({
+    productos,
+    mesaNumero: mesa.numero,
+    // Cuando el cliente termina, se usa el mismo paso de confirmación de siempre.
+    onFinalizar: () => {
+      setMoritaAbierta(false);
+      setVista("checkout");
+    },
+  });
+  // Abre la llamada con Morita. Se llama dentro de un clic (permiso de micrófono y audio).
+  const llamarMorita = () => {
+    morita.iniciar();
+    setBienvenidaMorita(false); // la bienvenida no vuelve a salir en esta visita
+    setMoritaAbierta(true);
+  };
+  const colgarMorita = () => {
+    morita.colgar();
+    setMoritaAbierta(false);
+  };
+
   const handleAgregar = (producto, opciones = {}, cantidad = 1) => {
     agregar(producto, opciones, cantidad);
     notificar(`${cantidad > 1 ? `${cantidad} × ` : ""}${producto.nombre} agregado`);
@@ -125,9 +152,11 @@ export default function MenuDigital() {
         bump={bump}
         mesa={mesa}
         onOpenMesa={() => {
+          // Baja a la sección "Pedido de la mesa".
           mesa.marcarVistos();
-          setVista("mesa");
+          document.getElementById("pedido-mesa")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }}
+        onLlamarMorita={moritaDisponible ? llamarMorita : undefined}
       />
 
       {status === "ready" && (
@@ -143,6 +172,10 @@ export default function MenuDigital() {
       )}
 
       <main className="menu-main">
+        {mesa.numero && (
+          <TableOrderSection mesa={mesa} onLlamarMorita={moritaDisponible ? llamarMorita : undefined} />
+        )}
+
         <ProductGrid
           status={status}
           secciones={secciones}
@@ -174,6 +207,24 @@ export default function MenuDigital() {
         </div>
       )}
 
+      {/* Morita va ANTES que los demás modales: así la confirmación del pedido
+          y el carrito siempre quedan por encima en el orden del DOM. */}
+      {moritaAbierta && (
+        <MoritaPanel
+          morita={morita}
+          totalItems={totalItems}
+          onColgar={colgarMorita}
+          onVerCarrito={() => setVista("cart")}
+        />
+      )}
+
+      {bienvenidaMorita && status === "ready" && !moritaAbierta && !vista && !pedido && !productoAbierto && (
+        <MoritaWelcomeModal
+          onClose={() => setBienvenidaMorita(false)}
+          onIrAOrdenar={llamarMorita}
+        />
+      )}
+
       {productoAbierto && (
         <ProductDetailsModal
           key={productoAbierto.id}
@@ -187,22 +238,17 @@ export default function MenuDigital() {
         <ShoppingCart
           numeroMesa={mesa.numero}
           onClose={() => setVista(null)}
-          onCheckout={() => setVista("checkout")}
+          onCheckout={() => {
+            // Si Morita estaba abierta, se cuelga para que el micrófono no siga
+            // escuchando mientras el cliente escribe su nombre y la clave.
+            if (moritaAbierta) colgarMorita();
+            setVista("checkout");
+          }}
         />
       )}
 
       {vista === "checkout" && mesa.numero && (
         <CheckoutModal mesa={mesa} onClose={() => setVista(null)} onConfirm={handleConfirmar} />
-      )}
-
-      {vista === "mesa" && mesa.numero && (
-        <TableOrderModal
-          mesa={mesa}
-          onClose={() => {
-            mesa.marcarVistos(); // lo que llegó mientras estaba abierto también ya se vio
-            setVista(null);
-          }}
-        />
       )}
 
       {pedido && <OrderSuccessModal pedido={pedido} onClose={() => setPedido(null)} />}

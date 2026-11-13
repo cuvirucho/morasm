@@ -1,6 +1,16 @@
 import Icon from "./Icon";
+import MoritaAvatar from "../morita/MoritaAvatar";
 
-export default function MenuHeader({ busqueda, onBusqueda, totalItems, onOpenCart, bump, mesa, onOpenMesa }) {
+export default function MenuHeader({
+  busqueda,
+  onBusqueda,
+  totalItems,
+  onOpenCart,
+  bump,
+  mesa,
+  onOpenMesa,
+  onLlamarMorita,
+}) {
   return (
     <header className="menu-header">
       <div className="menu-header-top">
@@ -66,6 +76,19 @@ export default function MenuHeader({ busqueda, onBusqueda, totalItems, onOpenCar
           </button>
         )}
       </label>
+
+      {onLlamarMorita && (
+        <button type="button" className="call-morita" onClick={onLlamarMorita}>
+          <MoritaAvatar estado="en-espera" size="sm" />
+          <span className="call-morita-text">
+            <span className="call-morita-title">Llamar a Morita</span>
+            <span className="call-morita-sub">Tu mesera IA: recomienda y toma tu pedido por voz</span>
+          </span>
+          <span className="call-morita-icon" aria-hidden="true">
+            <Icon name="mic" size={20} />
+          </span>
+        </button>
+      )}
     </header>
   );
 }

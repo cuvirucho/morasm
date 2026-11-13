@@ -1,0 +1,404 @@
+/* ==========================================================
+   Morita — mesera IA (bienvenida + pantalla de llamada)
+   ========================================================== */
+
+/* ---------- Avatar ---------- */
+.morita-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.morita-avatar-lg {
+  width: min(56vw, 230px);
+  height: min(56vw, 230px);
+}
+.morita-avatar-sm {
+  width: 52px;
+  height: 52px;
+}
+.morita-avatar-md {
+  width: 112px;
+  height: 112px;
+}
+.morita-avatar-cara {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  box-shadow: 0 20px 40px -12px rgba(109, 40, 217, 0.55);
+  transition: transform 0.3s var(--ease);
+}
+.morita-face {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+button.morita-avatar:active .morita-avatar-cara {
+  transform: scale(0.95);
+}
+.morita-ring {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 92, 246, 0.35);
+  opacity: 0;
+}
+
+/* parpadeo */
+.morita-ojos {
+  transform-origin: 60px 57px;
+  animation: morita-parpadeo 4.5s infinite;
+}
+@keyframes morita-parpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* escuchando: ondas que salen */
+.morita-avatar[data-estado="escuchando"] .morita-ring {
+  animation: morita-onda 1.8s ease-out infinite;
+}
+.morita-avatar[data-estado="escuchando"] .r2 { animation-delay: 0.6s; }
+.morita-avatar[data-estado="escuchando"] .r3 { animation-delay: 1.2s; }
+@keyframes morita-onda {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.55); }
+}
+
+/* hablando: boca y halo que laten */
+.morita-avatar[data-estado="hablando"] .morita-boca {
+  transform-origin: 60px 80px;
+  animation: morita-boca 0.32s ease-in-out infinite alternate;
+}
+@keyframes morita-boca {
+  from { transform: scaleY(0.6); }
+  to { transform: scaleY(1.6); }
+}
+.morita-avatar[data-estado="hablando"] .r1 {
+  opacity: 1;
+  border-width: 6px;
+  border-color: rgba(139, 92, 246, 0.25);
+  animation: morita-latido 0.9s ease-in-out infinite;
+}
+@keyframes morita-latido {
+  50% { transform: scale(1.12); }
+}
+
+/* pensando: anillo que gira */
+.morita-avatar[data-estado="pensando"] .r1 {
+  opacity: 1;
+  inset: 10%;
+  border: 4px solid transparent;
+  border-top-color: #8b5cf6;
+  border-right-color: #c4b5fd;
+  animation: spin 1s linear infinite;
+}
+.morita-avatar[data-estado="pensando"] .morita-avatar-cara {
+  animation: morita-flota 2s ease-in-out infinite;
+}
+@keyframes morita-flota {
+  50% { transform: translateY(-6px); }
+}
+
+/* en espera: respiración suave */
+.morita-avatar[data-estado="en-espera"] .morita-avatar-cara,
+.morita-avatar[data-estado="inactiva"] .morita-avatar-cara {
+  animation: morita-respira 3.2s ease-in-out infinite;
+}
+@keyframes morita-respira {
+  50% { transform: scale(1.03); }
+}
+
+/* ---------- Modal de bienvenida ---------- */
+.morita-welcome {
+  max-width: 400px !important;
+}
+.morita-welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px 24px;
+  background: radial-gradient(circle at 50% 0%, #efe7ff 0%, transparent 60%);
+}
+.morita-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.morita-welcome-content h2 {
+  margin-top: 10px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.morita-welcome-sub {
+  color: var(--brand);
+  font-weight: 700;
+}
+.morita-welcome-text {
+  margin-top: 10px;
+  color: var(--text-2);
+  max-width: 30ch;
+}
+.morita-welcome-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* ---------- Pantalla de llamada ---------- */
+.morita-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(167, 139, 250, 0.35), transparent 55%),
+    linear-gradient(180deg, #2e1065 0%, #1e1b4b 100%);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  animation: fade-in 0.3s var(--ease) both;
+}
+.morita-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+.morita-top-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.morita-live {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+}
+.morita-live[data-estado="pensando"] {
+  background: #fbbf24;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+}
+.morita-top-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.morita-top-sub {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+.morita-cart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.morita-cart-count {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.morita-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+  padding: 8px 24px;
+  overflow-y: auto;
+}
+.morita-estado {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.morita-subs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+.morita-sub-cliente {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  font-style: italic;
+}
+.morita-sub-cliente.is-parcial {
+  opacity: 0.95;
+}
+.morita-sub-morita {
+  font-size: clamp(1.1rem, 4.6vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.45;
+  animation: rise 0.4s var(--ease) both;
+}
+.morita-aviso {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.15);
+  color: #fde68a;
+  font-size: 0.82rem;
+}
+
+.morita-producto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 360px);
+  padding: 10px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.4s var(--ease) both;
+}
+.morita-producto-img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+}
+.morita-producto-nombre {
+  font-weight: 700;
+  line-height: 1.25;
+}
+.morita-producto-precio {
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.morita-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px 24px;
+}
+.morita-input {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+.morita-input input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+.morita-input input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.morita-input input:focus {
+  border-color: #a78bfa;
+}
+.morita-send {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  color: #fff;
+}
+.morita-send:disabled {
+  opacity: 0.4;
+}
+.morita-buttons {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.morita-ctrl {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: background-color 0.2s, transform 0.15s var(--ease);
+}
+.morita-ctrl:active {
+  transform: scale(0.92);
+}
+.morita-ctrl.is-on {
+  background: #fff;
+  color: var(--brand-strong);
+}
+.morita-hangup {
+  background: #ef4444;
+}
+.morita-mic {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--brand-strong);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s var(--ease), background-color 0.2s;
+}
+.morita-mic:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.morita-mic:disabled {
+  opacity: 0.5;
+}
+.morita-mic.is-listening {
+  background: #8b5cf6;
+  color: #fff;
+  animation: morita-mic 1.4s ease-in-out infinite;
+}
+@keyframes morita-mic {
+  50% { box-shadow: 0 0 0 14px rgba(139, 92, 246, 0.25); }
+}
