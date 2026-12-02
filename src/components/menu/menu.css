@@ -24,7 +24,11 @@
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.15s var(--ease), background-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+  transition:
+    transform 0.15s var(--ease),
+    background-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
 }
 .btn:active:not(:disabled) {
   transform: scale(0.97);
@@ -65,7 +69,10 @@
   border-radius: 50%;
   color: var(--text-2);
   background: var(--surface-2);
-  transition: background-color 0.2s, color 0.2s, transform 0.15s var(--ease);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.15s var(--ease);
 }
 .icon-btn:hover {
   background: var(--border);
@@ -155,20 +162,29 @@
 }
 .brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 12px;
+
+  width: 100%;
 }
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(100%, 10vw, 6rem);
+  height: clamp(5rem, 10vw, 6rem);
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--brand), #a855f7);
+  background: linear-gradient(135deg, var(--brand), #000000);
   color: #fff;
-  font-weight: 800;
-  font-size: 1.25rem;
+
   box-shadow: 0 8px 20px -8px var(--brand-glow);
+}
+.brand-mark-img {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
 }
 .brand-eyebrow {
   font-size: 0.75rem;
@@ -182,6 +198,8 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
+  text-align: center;
+  color: #6d28d9;
 }
 
 .cart-btn {
@@ -238,7 +256,9 @@
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-3);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 .search:focus-within {
   border-color: var(--brand);
@@ -304,7 +324,11 @@
   font-weight: 600;
   font-size: 0.9rem;
   white-space: nowrap;
-  transition: background-color 0.25s var(--ease), color 0.25s, border-color 0.25s, transform 0.15s;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.15s;
 }
 .category-chip:hover {
   border-color: var(--brand);
@@ -388,7 +412,9 @@
   overflow: hidden;
   animation: rise 0.5s var(--ease) both;
   animation-delay: calc(var(--i, 0) * 40ms);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 @media (hover: hover) {
   .product-card:hover {
@@ -473,7 +499,9 @@
   background: var(--brand);
   color: #fff;
   box-shadow: 0 8px 16px -8px var(--brand-glow);
-  transition: transform 0.15s var(--ease), background-color 0.2s;
+  transition:
+    transform 0.15s var(--ease),
+    background-color 0.2s;
 }
 .add-btn:hover:not(:disabled) {
   background: var(--brand-strong);
@@ -501,7 +529,9 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.6s var(--ease);
 }
 .product-image.is-loaded img {
   opacity: 1;
@@ -510,7 +540,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
   animation: shimmer 1.4s infinite;
 }
 .product-image-fallback {
@@ -519,8 +554,10 @@
   display: grid;
   place-items: center;
   color: var(--brand);
-  background: radial-gradient(circle at 30% 20%, #ede4fd, transparent 60%),
-    radial-gradient(circle at 80% 90%, #ffe8d6, transparent 55%), var(--surface-2);
+  background:
+    radial-gradient(circle at 30% 20%, #ede4fd, transparent 60%),
+    radial-gradient(circle at 80% 90%, #ffe8d6, transparent 55%),
+    var(--surface-2);
 }
 .product-image-fallback .icon {
   opacity: 0.55;
@@ -542,7 +579,12 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
   animation: shimmer 1.4s infinite;
 }
 .skeleton-image {
@@ -907,7 +949,9 @@
   height: 8px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.55);
-  transition: width 0.3s var(--ease), background-color 0.3s;
+  transition:
+    width 0.3s var(--ease),
+    background-color 0.3s;
 }
 .dot.is-active {
   width: 22px;
@@ -997,7 +1041,11 @@
   gap: 12px;
   margin-top: auto;
   padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, var(--surface) 75%, rgba(255, 255, 255, 0));
+  background: linear-gradient(
+    to top,
+    var(--surface) 75%,
+    rgba(255, 255, 255, 0)
+  );
 }
 .details-footer .btn {
   flex: 1;
@@ -1023,7 +1071,9 @@
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   color: var(--text);
-  transition: transform 0.15s var(--ease), opacity 0.2s;
+  transition:
+    transform 0.15s var(--ease),
+    opacity 0.2s;
 }
 .stepper-btn:active:not(:disabled) {
   transform: scale(0.88);
@@ -1246,7 +1296,9 @@
   background: var(--surface);
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 .input:focus {
   border-color: var(--brand);
@@ -1292,7 +1344,9 @@
   border-radius: 50%;
   background: var(--success);
   color: #fff;
-  box-shadow: 0 0 0 10px var(--success-soft), 0 16px 32px -12px rgba(22, 163, 74, 0.5);
+  box-shadow:
+    0 0 0 10px var(--success-soft),
+    0 16px 32px -12px rgba(22, 163, 74, 0.5);
   animation: check-pop 0.6s var(--ease) 0.1s both;
 }
 .success-check path {
@@ -1381,7 +1435,9 @@
   background: var(--brand-soft);
   color: var(--brand-strong);
   font-weight: 700;
-  transition: transform 0.15s var(--ease), background-color 0.2s;
+  transition:
+    transform 0.15s var(--ease),
+    background-color 0.2s;
 }
 .mesa-btn:hover {
   background: #e6dafc;
@@ -1766,7 +1822,9 @@
   color: #fff;
   text-align: left;
   box-shadow: 0 12px 24px -12px rgba(109, 40, 217, 0.7);
-  transition: transform 0.15s var(--ease), box-shadow 0.2s;
+  transition:
+    transform 0.15s var(--ease),
+    box-shadow 0.2s;
 }
 .call-morita:hover {
   box-shadow: 0 16px 30px -12px rgba(109, 40, 217, 0.8);
@@ -1809,6 +1867,11 @@
   animation: call-pulse 2s ease-in-out infinite;
 }
 @keyframes call-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
 }

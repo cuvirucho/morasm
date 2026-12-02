@@ -15,10 +15,14 @@ export default function MenuHeader({
     <header className="menu-header">
       <div className="menu-header-top">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">M</span>
-          <div>
-            <p className="brand-eyebrow">Menú digital</p>
-            <h1 className="brand-name">Moritas</h1>
+          <div className="brand-mark" aria-hidden="true">
+            <img
+              src="https://res.cloudinary.com/db8e98ggo/image/upload/v1731124196/Que_esperas_._dqfhgg.png"
+              alt=""
+              width={32}
+              height={32}
+              className="brand-mark-img"
+            />
           </div>
         </div>
 
@@ -29,14 +33,21 @@ export default function MenuHeader({
               className="mesa-btn"
               onClick={onOpenMesa}
               aria-label={`Ver el pedido de la mesa ${mesa.numero}, ${mesa.items.length} productos${
-                mesa.quitadosSinVer > 0 ? `, el local quitó ${mesa.quitadosSinVer}` : ""
+                mesa.quitadosSinVer > 0
+                  ? `, el local quitó ${mesa.quitadosSinVer}`
+                  : ""
               }`}
             >
               <span className="mesa-btn-label">Mesa</span>
               <span className="mesa-btn-num">{mesa.numero}</span>
-              {mesa.items.length > 0 && <span className="mesa-btn-count">{mesa.items.length}</span>}
+              {mesa.items.length > 0 && (
+                <span className="mesa-btn-count">{mesa.items.length}</span>
+              )}
               {mesa.quitadosSinVer > 0 && (
-                <span className="mesa-btn-dot" title="El local quitó productos de tu mesa" />
+                <span
+                  className="mesa-btn-dot"
+                  title="El local quitó productos de tu mesa"
+                />
               )}
             </button>
           )}
@@ -48,7 +59,11 @@ export default function MenuHeader({
             aria-label={`Abrir carrito, ${totalItems} productos`}
           >
             <Icon name="cart" size={22} />
-            {totalItems > 0 && <span className="cart-badge">{totalItems > 99 ? "99+" : totalItems}</span>}
+            {totalItems > 0 && (
+              <span className="cart-badge">
+                {totalItems > 99 ? "99+" : totalItems}
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -71,7 +86,12 @@ export default function MenuHeader({
           aria-label="Buscar en el menú"
         />
         {busqueda && (
-          <button type="button" className="search-clear" onClick={() => onBusqueda("")} aria-label="Limpiar búsqueda">
+          <button
+            type="button"
+            className="search-clear"
+            onClick={() => onBusqueda("")}
+            aria-label="Limpiar búsqueda"
+          >
             <Icon name="close" size={16} />
           </button>
         )}
@@ -82,7 +102,9 @@ export default function MenuHeader({
           <MoritaAvatar estado="en-espera" size="sm" />
           <span className="call-morita-text">
             <span className="call-morita-title">Llamar a Morita</span>
-            <span className="call-morita-sub">Tu mesera IA: recomienda y toma tu pedido por voz</span>
+            <span className="call-morita-sub">
+              Tu mesera IA: recomienda y toma tu pedido por voz
+            </span>
           </span>
           <span className="call-morita-icon" aria-hidden="true">
             <Icon name="mic" size={20} />
